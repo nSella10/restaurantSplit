@@ -1,0 +1,47 @@
+spring:
+  application:
+    name: dinesync-backend
+
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/dinesync}
+    username: ${DB_USERNAME:dinesync}
+    password: ${DB_PASSWORD:dinesync}
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+
+server:
+  port: ${SERVER_PORT:8080}
+
+dinesync:
+  jwt:
+    secret: ${JWT_SECRET:dev-only-secret-change-me-please-this-must-be-long-enough-for-hs256}
+    admin-token-ttl-minutes: ${JWT_ADMIN_TTL_MINUTES:120}
+    session-token-ttl-hours: ${JWT_SESSION_TTL_HOURS:3}
+  session:
+    ttl-hours: ${SESSION_TTL_HOURS:3}
+    pin-ttl-hours: ${PIN_TTL_HOURS:2}
+    pin-length: ${PIN_LENGTH:4}
+  qr:
+    join-url-template: ${QR_JOIN_URL_TEMPLATE:https://dinesync.app/join?restaurant={qrToken}}
+  admin:
+    seed-username: ${SEED_ADMIN_USERNAME:superadmin}
+    seed-password: ${SEED_ADMIN_PASSWORD:ChangeMe123!}
+
+logging:
+  level:
+    com.dinesync.backend: INFO
